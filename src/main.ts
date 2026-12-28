@@ -1,12 +1,19 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule, ObserveInstrument } from './app.module';
+import { parseCorsOrigins } from './cors-origins';
 
 // Ponto de entrada da aplicação.
 // Aqui a gente inicializa o NestJS, sobe o servidor HTTP e configura os recursos globais.
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
+  });
+
+  app.enableCors({
+    origin: parseCorsOrigins(process.env.CORS_ORIGIN),
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Idempotency-Key'],
   });
 
   // O ValidationPipe global intercepta todas as requisições HTTP que chegam na API.

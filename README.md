@@ -204,6 +204,7 @@ Copie o arquivo de exemplo para criar o seu `.env`:
 ```bash
 cp .env.example .env
 ```
+Em produção, defina `CORS_ORIGIN` com as origens do front-end, separadas por vírgula (ex.: `https://app.exemplo.com`). Sem ela, a API aceita apenas `localhost:3001` e `127.0.0.1:3001`.
 
 ### 3. Subir o Banco de Dados com Docker
 Inicie o container do PostgreSQL em segundo plano:
